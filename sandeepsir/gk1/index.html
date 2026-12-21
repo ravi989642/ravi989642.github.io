@@ -1,4 +1,113 @@
-questions = [
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>125 GK Questions | Study Smart</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Arial,"Noto Sans Devanagari",sans-serif;
+ background:#f4f6ff;color:#20264b
+}
+header{
+ background:linear-gradient(120deg,#3524a8,#6654e8,#18a8bd);
+ color:white;padding:38px 18px 48px;text-align:center;
+ border-radius:0 0 32px 32px
+}
+header .tag{background:#ffffff25;padding:7px 14px;border-radius:30px}
+h1{font-size:clamp(27px,5vw,44px);margin:20px 0 8px}
+header p{font-size:16px;opacity:.92}
+.wrap{max-width:1100px;margin:-20px auto 40px;padding:0 16px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat{
+ background:white;border-radius:16px;padding:17px;text-align:center;
+ box-shadow:0 5px 20px #26306b12
+}
+.stat strong{display:block;font-size:25px;color:#5141cb}
+.stat span{font-size:13px;color:#69708c}
+.tools{
+ background:white;padding:17px;border-radius:18px;margin:18px 0;
+ box-shadow:0 5px 20px #26306b10
+}
+input,select{
+ width:100%;padding:13px;border:1px solid #dce0f0;
+ border-radius:11px;font-size:15px;background:#fbfcff
+}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+button{
+ border:0;border-radius:10px;padding:11px 15px;
+ font-weight:bold;cursor:pointer;background:#eeeaff;color:#4938b5
+}
+button.active{background:#5141cb;color:white}
+button.primary{background:#12a6a0;color:white}
+#questions{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.card{
+ background:white;border-radius:17px;padding:19px;
+ border:1px solid #e7e9f5;box-shadow:0 5px 18px #26306b0c;
+ border-top:5px solid #6b59e8
+}
+.card:nth-child(3n+2){border-top-color:#f3a62d}
+.card:nth-child(3n){border-top-color:#13aaa0}
+.meta{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.number{font-weight:bold;color:#6b59e8}
+.topic{font-size:11px;background:#f0efff;color:#5948bd;
+ padding:6px 9px;border-radius:20px}
+.question{font-size:17px;font-weight:750;line-height:1.65;margin:17px 0}
+.answer{
+ display:none;background:#eafaf4;color:#087b58;padding:13px;
+ border-radius:11px;font-size:16px;font-weight:800;line-height:1.5
+}
+.answer.show{display:block}
+.reveal{background:#fff1d9;color:#9a5a00}
+.actions{display:flex;gap:8px;margin-top:13px}
+.actions button{flex:1}
+#empty{text-align:center;padding:30px;display:none}
+footer{text-align:center;color:#858aa4;padding:30px}
+@media(max-width:700px){
+ #questions{grid-template-columns:1fr}
+ .stats{gap:7px}
+ .stat{padding:13px 5px}
+ .stat strong{font-size:21px}
+}
+</style>
+</head>
+<body>
+<header>
+ <span class="tag">📚 SSC • RRB • HSSC • CET</span>
+ <h1>🔥 GK याद करो, जीत की तैयारी करो!</h1>
+ <p>हर सवाल सीखो • जवाब याद करो • खुद को टेस्ट करो</p>
+</header>
+
+<main class="wrap">
+ <section class="stats">
+  <div class="stat"><strong id="total">0</strong><span>कुल सवाल</span></div>
+  <div class="stat"><strong id="shown">0</strong><span>दिख रहे सवाल</span></div>
+  <div class="stat"><strong>🎯</strong><span>Daily Practice</span></div>
+ </section>
+
+ <section class="tools">
+  <input id="search" placeholder="🔍 सवाल या जवाब खोजें..." oninput="render()">
+  <div class="filters" id="filters">
+   <button class="active" onclick="setTopic('सभी',this)">सभी सवाल</button>
+   <button onclick="setTopic('हरियाणा इतिहास एवं पुरातत्व',this)">हरियाणा इतिहास</button>
+   <button onclick="setTopic('हरियाणा संस्कृति एवं लोक परंपरा',this)">हरियाणा संस्कृति</button>
+   <button onclick="setTopic('हरियाणा पर्यटन एवं भूगोल',this)">हरियाणा भूगोल</button>
+   <button onclick="setTopic('भारतीय सामान्य ज्ञान',this)">भारत GK</button>
+  </div>
+  <div class="filters">
+   <button class="primary" onclick="showAll()">सभी जवाब दिखाएँ</button>
+   <button onclick="hideAll()">जवाब छिपाएँ</button>
+  </div>
+ </section>
+
+ <div id="questions"></div>
+ <div id="empty">कोई सवाल नहीं मिला। दूसरा शब्द खोजें।</div>
+</main>
+<footer>✨ मेहनत जारी रखो — सफलता जरूर मिलेगी!</footer>
+
+<script>
+const data = [
 ("हरियाणा राज्य का गठन कब हुआ?","1 नवंबर 1966","हरियाणा GK"),
 ("हरियाणा किस राज्य से अलग होकर बना?","पंजाब","हरियाणा GK"),
 ("हरियाणा की राजधानी क्या है?","चंडीगढ़","हरियाणा GK"),
@@ -3773,8 +3882,51 @@ questions = [
 ("लूनी नदी का उद्गम कहाँ है?","नाग पहाड़","भारत भूगोल"),
 ("गुरु शिखर की ऊँचाई लगभग कितनी है?","1,722 मीटर","भारत भूगोल"),
 ("माउंट आबू किस राज्य में है?","राजस्थान","भारत भूगोल")
-]
-# Keep a curated set of exactly 125 entries, avoiding the duplicated spillover above.
-# Use the first 125 entries, which cover the transcript's broad Haryana + India GK themes.
-questions = questions[:125]
-len(questions)
+];
+
+let selected = "सभी";
+function setTopic(topic,btn){
+ selected=topic;
+ document.querySelectorAll('#filters button').forEach(b=>b.classList.remove('active'));
+ btn.classList.add('active');
+ render();
+}
+function render(){
+ const q=document.getElementById('search').value.toLowerCase();
+ const list=data.map((d,i)=>({d,i})).filter(({d})=>
+  (selected==="सभी" || d[0]===selected) &&
+  d.join(" ").toLowerCase().includes(q)
+ );
+ document.getElementById('total').textContent=data.length;
+ document.getElementById('shown').textContent=list.length;
+ document.getElementById('empty').style.display=list.length?'none':'block';
+ document.getElementById('questions').innerHTML=list.map(({d,i})=>`
+  <article class="card">
+   <div class="meta">
+    <span class="number">QUESTION ${String(i+1).padStart(3,'0')}</span>
+    <span class="topic">${d[0]}</span>
+   </div>
+   <div class="question">${d[1]}</div>
+   <div class="answer" id="a${i}">✅ सही उत्तर: ${d[2]}</div>
+   <div class="actions">
+    <button class="reveal" onclick="toggle(${i},this)">उत्तर देखें 👀</button>
+   </div>
+  </article>`).join('');
+}
+function toggle(i,btn){
+ const a=document.getElementById('a'+i);
+ a.classList.toggle('show');
+ btn.textContent=a.classList.contains('show')?'उत्तर छिपाएँ':'उत्तर देखें 👀';
+}
+function showAll(){
+ document.querySelectorAll('.answer').forEach(a=>a.classList.add('show'));
+ document.querySelectorAll('.reveal').forEach(b=>b.textContent='उत्तर छिपाएँ');
+}
+function hideAll(){
+ document.querySelectorAll('.answer').forEach(a=>a.classList.remove('show'));
+ document.querySelectorAll('.reveal').forEach(b=>b.textContent='उत्तर देखें 👀');
+}
+render();
+</script>
+</body>
+</html>
